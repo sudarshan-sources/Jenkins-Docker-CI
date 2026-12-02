@@ -9,13 +9,15 @@ pipeline {
     stages {
         stage('1. Checkout Code') {
             steps {
+                // Remove or comment out 'checkout scm' if you are NOT using Git
                 checkout scm
             }
         }
 
         stage('2. Application Build & Test') {
             steps {
-                bat 'C:\Users\STUDENT\AppData\Local\Programs\Python\Python313\python.exe'
+                // Double backslashes (\\) are required in Groovy, and pass app.py so it doesn't hang
+                bat 'C:\\Users\\STUDENT\\AppData\\Local\\Programs\\Python\\Python313\\python.exe app.py'
             }
         }
 
